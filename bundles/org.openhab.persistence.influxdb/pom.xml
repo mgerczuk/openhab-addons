@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.openhab.addons.bundles</groupId>
     <artifactId>org.openhab.addons.reactor.bundles</artifactId>
-    <version>4.3.3</version>
+    <version>5.1.0</version>
   </parent>
 
   <artifactId>org.openhab.persistence.influxdb</artifactId>
@@ -13,9 +13,7 @@
   <name>openHAB Add-ons :: Bundles :: Persistence Service :: InfluxDB</name>
 
   <properties>
-    <bnd.importpackage>
-      !javax.annotation.*;!android.*,!com.android.*,!com.google.appengine.*,!dalvik.system,!kotlin.*,!kotlinx.*,!org.conscrypt,!sun.security.ssl,!org.apache.harmony.*,!org.apache.http.*,!rx.*,!org.msgpack.*,!org.bouncycastle.*,!org.openjsse.*
-    </bnd.importpackage>
+    <bnd.importpackage>!javax.annotation.*;!android.*,!com.android.*,!com.google.appengine.*,!dalvik.system,!kotlin.*,!kotlinx.*,!org.conscrypt,!sun.security.ssl,!org.apache.harmony.*,!org.apache.http.*,!rx.*,!org.msgpack.*,!org.bouncycastle.*,!org.openjsse.*</bnd.importpackage>
     <retrofit.version>2.10.0</retrofit.version>
     <influx2.version>7.0.0</influx2.version>
     <influx1.version>2.24</influx1.version>
@@ -61,8 +59,8 @@
       <version>${retrofit.version}</version>
     </dependency>
     <dependency>
-      <artifactId>retrofit</artifactId>
       <groupId>com.squareup.retrofit2</groupId>
+      <artifactId>retrofit</artifactId>
       <version>${retrofit.version}</version>
     </dependency>
     <dependency>
@@ -105,8 +103,8 @@
       <version>1.9.0</version>
     </dependency>
     <dependency>
-      <artifactId>json</artifactId>
       <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
       <version>20231013</version>
     </dependency>
 
@@ -116,13 +114,13 @@
       <version>1.10.0</version>
     </dependency>
     <dependency>
-      <artifactId>reactive-streams</artifactId>
       <groupId>org.reactivestreams</groupId>
+      <artifactId>reactive-streams</artifactId>
       <version>1.0.4</version>
     </dependency>
     <dependency>
-      <artifactId>swagger-annotations</artifactId>
       <groupId>io.swagger</groupId>
+      <artifactId>swagger-annotations</artifactId>
       <version>1.6.13</version>
     </dependency>
     <dependency>
@@ -157,6 +155,5 @@
 
     <!-- END InfluxDB 1.0 -->
   </dependencies>
-
 
 </project>

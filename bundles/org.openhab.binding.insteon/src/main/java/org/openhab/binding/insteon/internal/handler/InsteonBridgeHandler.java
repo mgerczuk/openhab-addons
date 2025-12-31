@@ -1,5 +1,5 @@
-/**
- * Copyright (c) 2010-2024 Contributors to the openHAB project
+/*
+ * Copyright (c) 2010-2025 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -14,7 +14,6 @@ package org.openhab.binding.insteon.internal.handler;
 
 import static org.openhab.binding.insteon.internal.InsteonBindingConstants.*;
 
-import java.util.Optional;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -22,6 +21,7 @@ import java.util.stream.Stream;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
+import org.eclipse.jetty.client.HttpClient;
 import org.openhab.binding.insteon.internal.config.InsteonBridgeConfiguration;
 import org.openhab.binding.insteon.internal.config.InsteonHub1Configuration;
 import org.openhab.binding.insteon.internal.config.InsteonHub2Configuration;
@@ -68,13 +68,15 @@ public class InsteonBridgeHandler extends InsteonBaseThingHandler implements Bri
     private @Nullable ScheduledFuture<?> reconnectJob;
     private @Nullable ScheduledFuture<?> resetJob;
     private @Nullable ScheduledFuture<?> statisticsJob;
+    private HttpClient httpClient;
     private SerialPortManager serialPortManager;
     private Storage<DeviceCache> storage;
     private ThingRegistry thingRegistry;
 
-    public InsteonBridgeHandler(Bridge bridge, SerialPortManager serialPortManager, StorageService storageService,
-            ThingRegistry thingRegistry) {
+    public InsteonBridgeHandler(Bridge bridge, HttpClient httpClient, SerialPortManager serialPortManager,
+            StorageService storageService, ThingRegistry thingRegistry) {
         super(bridge);
+        this.httpClient = httpClient;
         this.serialPortManager = serialPortManager;
         this.storage = storageService.getStorage(bridge.getUID().toString(), DeviceCache.class.getClassLoader());
         this.thingRegistry = thingRegistry;
@@ -96,8 +98,20 @@ public class InsteonBridgeHandler extends InsteonBaseThingHandler implements Bri
     }
 
     public @Nullable ProductData getProductData(DeviceAddress address) {
-        return Optional.ofNullable(getDeviceCache(address)).map(DeviceCache::getProductData)
-                .orElse(Optional.ofNullable(modem).map(modem -> modem.getProductData(address)).orElse(null));
+        DeviceCache deviceCache = getDeviceCache(address);
+        if (deviceCache != null) {
+            ProductData productData = deviceCache.getProductData();
+            if (productData != null) {
+                return productData;
+            }
+        }
+
+        InsteonModem modem = getModem();
+        if (modem != null) {
+            return modem.getProductData(address);
+        }
+
+        return null;
     }
 
     protected InsteonBridgeConfiguration getBridgeConfig() {
@@ -115,6 +129,10 @@ public class InsteonBridgeHandler extends InsteonBaseThingHandler implements Bri
 
     public int getDevicePollInterval() {
         return getBridgeConfig().getDevicePollInterval();
+    }
+
+    public int getDeviceResponseTimeout() {
+        return getBridgeConfig().getDeviceResponseTimeout();
     }
 
     public boolean isDeviceDiscoveryEnabled() {
@@ -169,7 +187,7 @@ public class InsteonBridgeHandler extends InsteonBaseThingHandler implements Bri
             legacyHandler.disable();
         }
 
-        InsteonModem modem = InsteonModem.makeModem(this, config, insteonScheduler, serialPortManager);
+        InsteonModem modem = InsteonModem.makeModem(this, config, httpClient, insteonScheduler, serialPortManager);
         this.modem = modem;
 
         if (isInitialized()) {
@@ -340,8 +358,6 @@ public class InsteonBridgeHandler extends InsteonBaseThingHandler implements Bri
      * @param modem the discovered modem
      */
     public void modemDiscovered(InsteonModem modem) {
-        modem.setPollInterval(getDevicePollInterval());
-
         initializeChannels(modem);
         updateProperties(modem);
         loadDeviceCache(modem);

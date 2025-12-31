@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.openhab.addons.features.karaf</groupId>
     <artifactId>org.openhab.addons.reactor.features.karaf</artifactId>
-    <version>4.3.3</version>
+    <version>5.1.0</version>
   </parent>
 
   <artifactId>org.openhab.addons.features.karaf.openhab-addons</artifactId>
@@ -29,7 +29,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-antrun-plugin</artifactId>
-        <version>3.1.0</version>
+        <version>3.2.0</version>
         <inherited>false</inherited>
         <executions>
           <execution>
@@ -69,6 +69,7 @@
             <configuration>
               <features>
                 <feature>openhab-binding-bluetooth</feature>
+                <feature>openhab-binding-homeassistant</feature>
                 <feature>openhab-binding-modbus</feature>
                 <feature>openhab-binding-mqtt</feature>
               </features>

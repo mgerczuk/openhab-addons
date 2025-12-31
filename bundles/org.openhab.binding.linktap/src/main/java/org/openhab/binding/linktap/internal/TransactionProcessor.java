@@ -1,5 +1,5 @@
-/**
- * Copyright (c) 2010-2024 Contributors to the openHAB project
+/*
+ * Copyright (c) 2010-2025 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -239,7 +239,7 @@ public final class TransactionProcessor {
             final String payloadJson = GSON.toJson(request);
             logger.debug("{} = APP -> GW Request {} -> Payload {}", uid, targetHost, payloadJson);
 
-            String response = API.sendRequest(targetHost, GSON.toJson(request));
+            String response = API.sendRequest(targetHost, handler.getResponseTimeout(), GSON.toJson(request));
             logger.debug("{} = APP -> GW Response {} -> Payload {}", uid, targetHost, response.trim());
             GatewayDeviceResponse gatewayFrame = GSON.fromJson(response, GatewayDeviceResponse.class);
 

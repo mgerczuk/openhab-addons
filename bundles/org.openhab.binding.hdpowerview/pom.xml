@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.openhab.addons.bundles</groupId>
     <artifactId>org.openhab.addons.reactor.bundles</artifactId>
-    <version>4.3.3</version>
+    <version>5.1.0</version>
   </parent>
 
   <artifactId>org.openhab.binding.hdpowerview</artifactId>
@@ -13,9 +13,7 @@
   <name>openHAB Add-ons :: Bundles :: Hunter Douglas PowerView Binding</name>
 
   <properties>
-    <bnd.importpackage>
-      !jcifs.*
-    </bnd.importpackage>
+    <bnd.importpackage>!jcifs.*</bnd.importpackage>
   </properties>
 
   <dependencies>

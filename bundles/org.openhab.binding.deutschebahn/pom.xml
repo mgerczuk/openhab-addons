@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.openhab.addons.bundles</groupId>
     <artifactId>org.openhab.addons.reactor.bundles</artifactId>
-    <version>4.3.3</version>
+    <version>5.1.0</version>
   </parent>
 
   <artifactId>org.openhab.binding.deutschebahn</artifactId>
@@ -18,14 +18,6 @@
         <groupId>org.jvnet.jaxb2.maven2</groupId>
         <artifactId>maven-jaxb2-plugin</artifactId>
         <version>0.15.3</version>
-        <executions>
-          <execution>
-            <id>generate-jaxb-sources</id>
-            <goals>
-              <goal>generate</goal>
-            </goals>
-          </execution>
-        </executions>
         <configuration>
           <generatePackage>org.openhab.binding.deutschebahn.internal.timetable.dto</generatePackage>
           <schemaDirectory>src/main/resources/xsd</schemaDirectory>
@@ -45,6 +37,14 @@
             </plugin>
           </plugins>
         </configuration>
+        <executions>
+          <execution>
+            <id>generate-jaxb-sources</id>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>
