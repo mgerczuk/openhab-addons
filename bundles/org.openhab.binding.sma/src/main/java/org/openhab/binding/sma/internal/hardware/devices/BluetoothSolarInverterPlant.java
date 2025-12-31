@@ -1,5 +1,5 @@
-/**
- * Copyright (c) 2010-2024 Contributors to the openHAB project
+/*
+ * Copyright (c) 2010-2025 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -489,7 +489,8 @@ public class BluetoothSolarInverterPlant {
                     validPcktID = true;
                     if (pcktID != hdr.getPcktID()) {
                         logger.warn("expected pcktID {} - received {}", pcktID, hdr.getPcktID());
-                        // this was ignored for a long time, so no abort until we know it won't happen...
+                        // this was ignored for a long time, so no abort until we know it won't
+                        // happen...
                     }
 
                     final int recordsize = hdr.getRecordSize();

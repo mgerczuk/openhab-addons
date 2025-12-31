@@ -1,5 +1,5 @@
-/**
- * Copyright (c) 2010-2024 Contributors to the openHAB project
+/*
+ * Copyright (c) 2010-2025 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -70,12 +70,12 @@ public class SmaHandler extends BaseThingHandler {
             bridgeHandler.registerInverter(susyId, this);
         }
 
-        // Initialize the thing. If done set status to ONLINE to indicate proper working.
-        // Long running initialization should be done asynchronously in background.
+        // Initialize the thing. If done set status to ONLINE to indicate proper
+        // working. Long running initialization should be done asynchronously in background.
         // updateStatus(ThingStatus.INITIALIZING);
 
-        // Note: When initialization can NOT be done set the status with more details for further
-        // analysis. See also class ThingStatusDetail for all available status details.
+        // Note: When initialization can NOT be done set the status with more details
+        // for further analysis. See also class ThingStatusDetail for all available status details.
         // Add a description to give user information to understand why thing does not work
         // as expected. E.g.
         // updateStatus(ThingStatus.OFFLINE, ThingStatusDetail.CONFIGURATION_ERROR,
